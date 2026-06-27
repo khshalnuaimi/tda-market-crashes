@@ -1,0 +1,66 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "tda-market-crashes: a topological stress signal for financial time series"
+abstract: >-
+  A from-scratch Python implementation of topological data analysis for
+  financial market stress. Reproduces Gidea & Katz (2018): persistent
+  homology of a sliding-window return point cloud, summarised by the L^p
+  norm of its persistence landscape. On a long public sample the norm
+  spikes sharply during the 2000, 2008, and 2020 crashes but its peak lags
+  onset in every episode, so it is presented as an exploratory regime-stress
+  signal rather than a reliable early-warning indicator.
+type: software
+authors:
+  - family-names: Alnuaimi
+    given-names: Khaled
+    alias: khshalnuaimi
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/khshalnuaimi/tda-market-crashes"
+keywords:
+  - topological data analysis
+  - persistent homology
+  - persistence landscapes
+  - financial time series
+  - regime-stress signals
+references:
+  - type: article
+    title: "Topological data analysis of financial time series: Landscapes of crashes"
+    authors:
+      - family-names: Gidea
+        given-names: Marian
+      - family-names: Katz
+        given-names: Yuri A.
+    journal: "Physica A: Statistical Mechanics and its Applications"
+    volume: 491
+    start: 820
+    end: 834
+    year: 2018
+    doi: 10.1016/j.physa.2017.09.028
+  - type: article
+    title: "Statistical topological data analysis using persistence landscapes"
+    authors:
+      - family-names: Bubenik
+        given-names: Peter
+    journal: "Journal of Machine Learning Research"
+    volume: 16
+    issue: 3
+    start: 77
+    end: 102
+    year: 2015
+    url: "https://jmlr.org/papers/v16/bubenik15a.html"
+  - type: article
+    title: "Ripser.py: A Lean Persistent Homology Library for Python"
+    authors:
+      - family-names: Tralie
+        given-names: Christopher
+      - family-names: Saul
+        given-names: Nathaniel
+      - family-names: Bar-On
+        given-names: Rann
+    journal: "Journal of Open Source Software"
+    volume: 3
+    issue: 29
+    start: 925
+    year: 2018
+    doi: 10.21105/joss.00925

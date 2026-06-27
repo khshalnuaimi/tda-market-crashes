@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "tda-market-crashes"
+version = "0.1.0"
+description = "Topological data analysis of financial time series: a persistent-homology regime-stress signal, reproducing Gidea & Katz (2018)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [{ name = "Khaled Alnuaimi" }]
+keywords = [
+    "topological-data-analysis",
+    "persistent-homology",
+    "persistence-landscapes",
+    "financial-time-series",
+    "regime-stress-signals",
+    "market-crashes",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Mathematics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "pandas>=2.0",
+    "scipy>=1.10",
+    "ripser>=0.6.4",
+    "persim>=0.3.1",
+]
+
+[project.optional-dependencies]
+data = ["yfinance>=0.2.40", "pyarrow>=14.0"]
+viz = ["matplotlib>=3.7"]
+dev = ["pytest>=7.4", "ruff>=0.5", "mypy>=1.8"]
+
+[project.urls]
+Homepage = "https://github.com/khshalnuaimi/tda-market-crashes"
+Repository = "https://github.com/khshalnuaimi/tda-market-crashes"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/tda_crashes"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "N", "UP", "B", "C4", "SIM", "RUF"]
+ignore = ["N803", "N806"]  # allow math-style variable names (X, H1, Lp, ...)
+
+[tool.mypy]
+# 3.12+ so mypy can parse the bundled numpy stubs (they use `type` statements);
+# the package itself still supports 3.11 at runtime (see requires-python).
+python_version = "3.12"
+strict = true
+files = ["src/tda_crashes"]
+warn_unused_ignores = true
+ignore_missing_imports = false
+
+# Third-party packages without type stubs. Gate so mypy --strict stays clean
+# on src/ without requiring stubs for the scientific TDA stack.
+[[tool.mypy.overrides]]
+module = ["ripser", "persim", "yfinance", "scipy.*", "pandas.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

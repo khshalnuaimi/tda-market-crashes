@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "tda-market-crashes: a topological stress signal for financial time series"
 abstract: >-
-  A from-scratch Python implementation of topological data analysis for
-  financial market stress. Reproduces Gidea & Katz (2018): persistent
-  homology of a sliding-window return point cloud, summarised by the L^p
+  A Python implementation of topological data analysis for financial market
+  stress. Reproduces the landscape-norm signal of Gidea & Katz (2018):
+  persistent homology of a sliding-window return point cloud, summarised by the L^p
   norm of its persistence landscape. On a long public sample the norm
   spikes sharply during the 2000, 2008, and 2020 crashes but its peak lags
   onset in every episode, so it is presented as an exploratory regime-stress

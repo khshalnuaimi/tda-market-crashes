@@ -81,7 +81,7 @@ def fetch_prices(
     tickers : sequence of str, optional
         Yahoo Finance ticker symbols. Defaults to :data:`DEFAULT_TICKERS`.
     start, end : str, optional
-        Inclusive ISO date bounds (``YYYY-MM-DD``).
+        ISO dates (``YYYY-MM-DD``): inclusive start and exclusive end.
     cache_dir : str or pathlib.Path, optional
         Directory for the parquet cache. Created if missing.
     use_cache : bool, optional

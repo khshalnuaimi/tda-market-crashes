@@ -99,6 +99,11 @@ uv run --extra data --extra viz python examples/run_study.py \
     --start 1995-01-01 --end 2024-12-31 --window 50 --p 2
 ```
 
+Add `--diagram-event "COVID-19 crash"` or `--diagram-event "Dot-com peak"` to
+select the sample diagram. The default is `"Lehman / GFC"`. Only the diagram
+changes. The script reports when it falls back to the midpoint or the first
+complete window. The diagram title shows the actual end date.
+
 The script writes a norm-vs-time plot (with crash annotations) and a sample persistence diagram to `examples/outputs/`, and prints the peak norm in a window around each crash onset.
 
 ## Results

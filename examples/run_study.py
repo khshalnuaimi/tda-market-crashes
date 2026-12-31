@@ -54,6 +54,10 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--homology-dim", type=int, default=1, help="homology dimension (1 = loops)"
     )
+    parser.add_argument(
+        "--diagram-event", choices=tuple(CRASH_EPISODES), default="Lehman / GFC",
+        help="Crash to illustrate in the sample diagram (default: %(default)s)",
+    )
     return parser.parse_args()
 
 
@@ -93,13 +97,20 @@ def plot_norm(norms: pd.Series, p: float, window: int, out: Path) -> None:
     plt.close(fig)
 
 
-def plot_sample_diagram(returns: pd.DataFrame, window: int, out: Path) -> None:
-    """Plot one window's persistence diagram, chosen near the 2008 crash."""
-    target = pd.Timestamp(CRASH_EPISODES["Lehman / GFC"])
+def plot_sample_diagram(
+    returns: pd.DataFrame, window: int, out: Path, event: str = "Lehman / GFC"
+) -> None:
+    """Plot a complete window ending as close as possible to the selected event."""
+    if not 1 <= window <= len(returns):
+        raise ValueError("The sample diagram needs at least one complete window")
+    target = pd.Timestamp(CRASH_EPISODES[event])
     if not (returns.index.min() <= target <= returns.index.max()):
         target = returns.index[len(returns) // 2]
+        print(f"{event} outside sample. Using the midpoint for the diagram.")
     pos = int(returns.index.get_indexer([target], method="nearest")[0])
     start = max(0, pos - window + 1)
+    if pos < window - 1:
+        print(f"Insufficient history at {target.date()}. Using the first complete window.")
     cloud = returns.to_numpy()[start : start + window]
 
     h0, h1 = persistence_diagrams(cloud, maxdim=1)
@@ -140,7 +151,7 @@ def main() -> None:
     norm_path = OUTPUT_DIR / "topological_norm.png"
     diagram_path = OUTPUT_DIR / "sample_diagram.png"
     plot_norm(result.norms, args.p, args.window, norm_path)
-    plot_sample_diagram(returns, args.window, diagram_path)
+    plot_sample_diagram(returns, args.window, diagram_path, args.diagram_event)
 
     # Pre- vs post-onset timing. The norm peak within +/- 90 days of each
     # crash onset is located, and we report whether it LEADS (before onset) or
